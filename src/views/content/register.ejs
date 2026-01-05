@@ -1,0 +1,61 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h2 class="text-center mb-4">Registrar-se</h2>
+    <% if (query.error === "email_exists") { %>
+    <div class="alert alert-danger">Este nome de usuário já está em uso.</div>
+    <% }%>
+
+    <form action="/register" method="POST">
+      <!-- Campos para registro -->
+
+      <!-- Nome -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Nome</label>
+        <input
+          type="text"
+          class="form-control"
+          id="name"
+          name="name"
+          required
+        />
+      </div>
+      <!-- Email-->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          required
+        />
+      </div>
+      <!-- Senha-->
+      <div class="mb-3">
+        <label for="password" class="form-label">Senha</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          name="password"
+          required
+        />
+      </div>
+      <!-- Telefone-->
+      <div class="mb-3">
+        <label for="phone" class="form-label">Telefone</label>
+        <input
+          type="tel"
+          class="form-control"
+          id="phone"
+          name="phone"
+          required
+        />
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Registrar</button>
+      <div class="text-center mt-3">
+        <a href="/login">Já tenho conta</a>
+      </div>
+    </form>
+  </div>
+</div>
